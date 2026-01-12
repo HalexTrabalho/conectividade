@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Evolução da Conectividade Móvel | 1G ao 6G</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animações Personalizadas */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradientes Específicos para cada G */
+        .bg-gradient-6g-text {
+            background: linear-gradient(to right, #818cf8, #f472b6, #fb7185);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        .glow-6g {
+            box-shadow: 0 0 30px rgba(244, 114, 182, 0.2);
+            border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+
+        /* Linha do Tempo SVG Animada */
+        .timeline-path {
+            stroke-dasharray: 2500;
+            stroke-dashoffset: 2500;
+            animation: dash 5s ease-out forwards;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .floating-icon {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Card Hover Effects */
+        .tech-card {
+            transition: all 0.3s ease;
+        }
+        .tech-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+        
+        /* Destaque especial para o card 6G */
+        .tech-card-6g:hover {
+            box-shadow: 0 0 50px rgba(236, 72, 153, 0.4);
+        }
+
+        /* Animação de pulso para o 6G */
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            70% { transform: scale(1); opacity: 0; box-shadow: 0 0 0 20px rgba(236, 72, 153, 0); }
+            100% { transform: scale(0.8); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="relative min-h-[70vh] flex flex-col justify-center items-center text-center px-6 pt-20 pb-10">
+        <div class="absolute inset-0 z-[-1] bg-[url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop')] bg-cover bg-center opacity-20"></div>
+        <div class="absolute inset-0 z-[-1] bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-[#0f172a]"></div>
+
+        <span class="text-pink-400 tracking-[0.3em] font-bold text-xs md:text-sm mb-4 uppercase animate-pulse border border-pink-500/30 px-4 py-1 rounded-full bg-pink-500/10">O Futuro Chegou</span>
+        <h1 class="text-5xl md:text-8xl font-black mb-6 leading-tight glow-text">
+            A Era da <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-pink-500">Hiperconexão</span>
+        </h1>
+        <p class="text-slate-300 text-lg md:text-2xl max-w-3xl mx-auto leading-relaxed font-light">
+            Do 1G analógico à revolução sensorial do <strong class="text-pink-400 font-bold">6G</strong>. 
+            Uma jornada onde a inteligência artificial encontra a velocidade da luz.
+        </p>
+        
+        <div class="mt-12 animate-bounce">
+            <i data-lucide="chevrons-down" class="w-10 h-10 text-pink-400 opacity-70"></i>
+        </div>
+    </header>
+
+    <!-- Visual Timeline Graphic (Mobile & Desktop Adaptive) -->
+    <section class="py-10 px-4 max-w-[90rem] mx-auto relative">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-2">Linha do Tempo Tecnológica</h2>
+            <div class="h-1 w-24 bg-gradient-to-r from-cyan-500 to-pink-500 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- SVG Timeline Representation (Visible on md+) -->
+        <div class="hidden lg:block w-full h-56 relative mb-20">
+            <!-- Increased viewBox width to accommodate 6G -->
+            <svg class="w-full h-full absolute inset-0" viewBox="0 0 1200 200" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="gradPath" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#9ca3af;stop-opacity:1" /> <!-- 1G -->
+                        <stop offset="20%" style="stop-color:#22c55e;stop-opacity:1" /> <!-- 2G -->
+                        <stop offset="40%" style="stop-color:#3b82f6;stop-opacity:1" /> <!-- 3G -->
+                        <stop offset="60%" style="stop-color:#a855f7;stop-opacity:1" /> <!-- 4G -->
+                        <stop offset="80%" style="stop-color:#06b6d4;stop-opacity:1" /> <!-- 5G -->
+                        <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" /> <!-- 6G -->
+                    </linearGradient>
+                </defs>
+                <!-- Curved Path simulating progress -->
+                <path d="M0,160 Q100,160 180,130 T380,130 T580,100 T780,70 T980,40 T1200,10" 
+                      fill="none" stroke="url(#gradPath)" stroke-width="6" stroke-linecap="round" class="timeline-path"/>
+                
+                <!-- Nodes -->
+                <circle cx="50" cy="158" r="6" fill="#9ca3af" class="animate-pulse"/>
+                <circle cx="230" cy="138" r="6" fill="#22c55e" class="animate-pulse" style="animation-delay: 0.5s"/>
+                <circle cx="450" cy="115" r="6" fill="#3b82f6" class="animate-pulse" style="animation-delay: 1s"/>
+                <circle cx="680" cy="85" r="6" fill="#a855f7" class="animate-pulse" style="animation-delay: 1.5s"/>
+                <circle cx="900" cy="50" r="8" fill="#06b6d4" class="animate-pulse" style="animation-delay: 2s"/>
+                
+                <!-- 6G Node (Larger and glowing) -->
+                <circle cx="1120" cy="15" r="10" fill="#ec4899" class="animate-pulse" style="animation-delay: 2.5s"/>
+                <circle cx="1120" cy="15" r="15" stroke="#ec4899" stroke-width="2" fill="none" opacity="0.5">
+                    <animate attributeName="r" from="10" to="20" dur="1.5s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" from="0.8" to="0" dur="1.5s" repeatCount="indefinite" />
+                </circle>
+            </svg>
+            
+            <!-- Labels positioned relatively -->
+            <div class="absolute top-[170px] left-[2%] text-gray-400 font-bold text-sm">1980s</div>
+            <div class="absolute top-[150px] left-[18%] text-green-500 font-bold text-sm">1990s</div>
+            <div class="absolute top-[125px] left-[36%] text-blue-500 font-bold text-sm">2000s</div>
+            <div class="absolute top-[95px] left-[55%] text-purple-500 font-bold text-sm">2010s</div>
+            <div class="absolute top-[65px] left-[73%] text-cyan-400 font-bold text-sm">2020s</div>
+            <div class="absolute top-[30px] left-[90%] text-pink-500 font-bold text-base tracking-wider glow-text">2026s</div>
+        </div>
+
+        <!-- Cards Container -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 relative z-10">
+            
+            <!-- 1G Card -->
+            <div class="tech-card bg-slate-800/80 rounded-xl p-5 border-t-4 border-gray-400 fade-in-up">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-3xl font-black text-gray-400">1G</span>
+                    <i data-lucide="phone" class="w-5 h-5 text-gray-400"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">A Era da Voz</h3>
+                <p class="text-gray-400 text-xs mb-3 h-10">Tecnologia analógica. Apenas chamadas de voz básicas.</p>
+                <div class="text-xs font-mono text-gray-500 border-t border-gray-700 pt-2">
+                    2.4 Kbps • 1980s
+                </div>
+            </div>
+
+            <!-- 2G Card -->
+            <div class="tech-card bg-slate-800/80 rounded-xl p-5 border-t-4 border-green-500 fade-in-up" style="transition-delay: 100ms">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-3xl font-black text-green-500">2G</span>
+                    <i data-lucide="message-square" class="w-5 h-5 text-green-500"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Digital</h3>
+                <p class="text-gray-400 text-xs mb-3 h-10">Início da era digital. SMS e roaming internacional.</p>
+                <div class="text-xs font-mono text-gray-500 border-t border-gray-700 pt-2">
+                    64 Kbps • 1991
+                </div>
+            </div>
+
+            <!-- 3G Card -->
+            <div class="tech-card bg-slate-800/80 rounded-xl p-5 border-t-4 border-blue-500 fade-in-up" style="transition-delay: 200ms">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-3xl font-black text-blue-500">3G</span>
+                    <i data-lucide="globe" class="w-5 h-5 text-blue-500"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Web Móvel</h3>
+                <p class="text-gray-400 text-xs mb-3 h-10">Internet no bolso. E-mails e navegação básica.</p>
+                <div class="text-xs font-mono text-gray-500 border-t border-gray-700 pt-2">
+                    2 Mbps • 1998
+                </div>
+            </div>
+
+            <!-- 4G Card -->
+            <div class="tech-card bg-slate-800/80 rounded-xl p-5 border-t-4 border-purple-500 fade-in-up" style="transition-delay: 300ms">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-3xl font-black text-purple-500">4G</span>
+                    <i data-lucide="play-circle" class="w-5 h-5 text-purple-500"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Streaming</h3>
+                <p class="text-gray-400 text-xs mb-3 h-10">Era das Apps, vídeo HD e jogos online.</p>
+                <div class="text-xs font-mono text-gray-500 border-t border-gray-700 pt-2">
+                    100 Mbps • 2008
+                </div>
+            </div>
+
+            <!-- 5G Card -->
+            <div class="tech-card bg-slate-800/80 rounded-xl p-5 border-t-4 border-cyan-400 fade-in-up" style="transition-delay: 400ms">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-3xl font-black text-cyan-400">5G</span>
+                    <i data-lucide="wifi" class="w-5 h-5 text-cyan-400"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1 text-white">IoT</h3>
+                <p class="text-cyan-100/70 text-xs mb-3 h-10">Conectividade massiva para máquinas e cidades.</p>
+                <div class="text-xs font-mono text-cyan-100/50 border-t border-cyan-900/50 pt-2">
+                    10 Gbps • 2019
+                </div>
+            </div>
+
+            <!-- 6G Card (FEATURED) -->
+            <div class="tech-card tech-card-6g bg-slate-800 rounded-xl p-6 border border-pink-500/50 shadow-[0_0_20px_rgba(236,72,153,0.15)] relative overflow-hidden fade-in-up" style="transition-delay: 500ms">
+                <!-- Background Effect -->
+                <div class="absolute -top-10 -right-10 w-24 h-24 bg-pink-500/20 rounded-full blur-2xl animate-pulse"></div>
+                
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-indigo-400">6G</span>
+                    <div class="p-2 rounded-full bg-pink-500/20 text-pink-400">
+                        <i data-lucide="cpu" class="w-6 h-6 animate-spin-slow"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">Internet dos Sentidos</h3>
+                <p class="text-pink-100/80 text-sm mb-4 leading-snug">
+                    Integração total IA-Humano. Holografia, Digital Twins e comunicação tátil.
+                </p>
+                <div class="space-y-2 text-xs font-mono text-pink-200">
+                    <div class="flex justify-between border-b border-pink-500/30 pb-1">
+                        <span>Ano</span> <span>~2026</span>
+                    </div>
+                    <div class="flex justify-between border-b border-pink-500/30 pb-1">
+                        <span>Velocidade</span> <span class="text-white font-bold">1 Tbps</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Latência</span> <span>Microsegundos</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="py-20 bg-slate-900/50">
+        <div class="max-w-5xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">A Escala Exponencial</h2>
+            <p class="text-center text-slate-400 mb-12 max-w-2xl mx-auto">Observe como o 6G não é apenas um passo, é um salto quântico na capacidade de transferência de dados.</p>
+            
+            <div class="space-y-8">
+                <!-- Speed Bar 1G - 3G (Combined for space) -->
+                <div class="group opacity-50 hover:opacity-100 transition-opacity">
+                    <div class="flex justify-between mb-1 text-xs text-gray-500">
+                        <span>1G - 3G (Legado)</span>
+                        <span>< 2 Mbps</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-1">
+                        <div class="bg-gray-600 h-1 rounded-full" style="width: 1%"></div>
+                    </div>
+                </div>
+
+                <!-- Speed Bar 4G -->
+                <div class="group">
+                    <div class="flex justify-between mb-1 text-sm text-purple-400">
+                        <span>4G (Vídeo HD)</span>
+                        <span>100 Mbps</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2">
+                        <div class="bg-purple-500 h-2 rounded-full" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <!-- Speed Bar 5G -->
+                <div class="group">
+                    <div class="flex justify-between mb-1 text-sm font-bold text-cyan-400">
+                        <span>5G (IoT & 4K)</span>
+                        <span>10 Gbps</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-4">
+                        <div class="bg-gradient-to-r from-cyan-600 to-cyan-400 h-4 rounded-full" style="width: 25%"></div>
+                    </div>
+                </div>
+
+                <!-- Speed Bar 6G -->
+                <div class="group relative">
+                    <div class="flex justify-between mb-1 text-lg font-black bg-gradient-6g-text">
+                        <span class="text-pink-400">6G (Holografia & IA)</span>
+                        <span class="text-pink-400">1 Tbps (100x mais rápido)</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-8 shadow-[0_0_20px_rgba(236,72,153,0.3)] border border-pink-500/30">
+                        <div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-8 rounded-full relative overflow-hidden w-full">
+                            <!-- Animated particles/glare -->
+                            <div class="absolute inset-0 bg-white/20 animate-[shimmer_1.5s_infinite] skew-x-12"></div>
+                            <div class="absolute right-2 top-1/2 -translate-y-1/2 text-white text-xs font-bold tracking-widest uppercase mix-blend-overlay">Potencial Ilimitado</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <style>
+                @keyframes shimmer {
+                    from { transform: translateX(-100%) skewX(-15deg); }
+                    to { transform: translateX(200%) skewX(-15deg); }
+                }
+                .animate-spin-slow {
+                    animation: spin 8s linear infinite;
+                }
+                @keyframes spin {
+                    from { transform: rotate(0deg); }
+                    to { transform: rotate(360deg); }
+                }
+            </style>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-10 text-center border-t border-slate-800">
+        <div class="flex flex-col items-center justify-center gap-4">
+            <p class="text-slate-400">O futuro da conectividade está a ser construído agora.</p>
+            <div class="flex gap-6 text-slate-600">
+                <div class="flex flex-col items-center gap-1">
+                    <i data-lucide="brain-circuit" class="hover:text-pink-500 transition-colors"></i>
+                    <span class="text-[10px] uppercase">IA Nativa</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <i data-lucide="glasses" class="hover:text-pink-500 transition-colors"></i>
+                    <span class="text-[10px] uppercase">XR Imersivo</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <i data-lucide="zap" class="hover:text-pink-500 transition-colors"></i>
+                    <span class="text-[10px] uppercase">Baixa Latência</span>
+                </div>
+            </div>
+        </div>
+        <p class="text-xs text-slate-800 mt-8">Timeline 1G-6G Concept</p>
+    </footer>
+
+    <script>
+        // Inicializar ícones
+        lucide.createIcons();
+
+        // Intersection Observer para animações ao rolar
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
